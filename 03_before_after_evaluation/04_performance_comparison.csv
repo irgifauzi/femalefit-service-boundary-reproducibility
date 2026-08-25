@@ -1,0 +1,12 @@
+Scenario ID,Type,Warm-up per system,Measured N per system,Monolith p50 ms,Monolith p95 ms,Migrated p50 ms,Migrated p95 ms,p95 Delta ms,p95 Delta %,Monolith Success %,Migrated Success %,Monolith Failure %,Migrated Failure %,Unexpected 5xx,Frozen Threshold,Threshold Result,Interpretation
+READ-CATEGORY,CRITICAL_READ,3,30,0.5187,0.7653,0.6547,1.1255,0.3602,47.06651,100,100,0,0,0,Migrated p95 <= 1.20 x monolith p95,FAIL,P95_REGRESSION_THRESHOLD_FAIL
+READ-CRAFT-LIST,CRITICAL_READ,3,30,90.1332,107.1741,93.8701,110.9142,3.7401,3.489742,100,100,0,0,0,Migrated p95 <= 1.20 x monolith p95,PASS,P95_REGRESSION
+READ-CRAFT-DETAIL,CRITICAL_READ,3,30,4.5987,5.5075,5.0425,6.0496,0.5421,9.842941,100,100,0,0,0,Migrated p95 <= 1.20 x monolith p95,PASS,P95_REGRESSION
+MUT-CREATE,MUTATION,0,10,6.6655,8.3985,6.8115,11.5089,3.1104,37.035185,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_REGRESSION
+MUT-UPLOAD-IMAGE,MUTATION,0,10,7.2004,8.8805,7.495,9.3438,0.4633,5.217049,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_REGRESSION
+MUT-CREATE-SIZE,MUTATION,0,10,7.6869,9.2871,7.3251,10.1719,0.8848,9.527194,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_REGRESSION
+MUT-UPDATE,MUTATION,0,10,7.7188,10.409,8.3487,9.6873,-0.7217,-6.933423,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_IMPROVEMENT
+MUT-DETAIL,MUTATION,0,10,4.9208,6.4648,5.3762,8.0265,1.5617,24.156973,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_REGRESSION
+MUT-DELETE,MUTATION,0,10,14.6056,19.0067,15.1608,17.7229,-1.2838,-6.75446,100,100,0,0,0,No inferiority threshold frozen; report all results,NOT_APPLICABLE,P95_IMPROVEMENT
+AGGREGATE-CRITICAL-READ,AGGREGATE,3,90,,5.5075,,6.0496,0.5421,9.842941,100,100,0,0,0,Median of scenario p95s; migrated <= 1.20 x baseline,PASS,Aggregate p95 non-inferior; individual exception remains visible
+OVERALL-MEASURED,ALL,9,150,,,,,,,100,100,0,0,0,No success-rate decrease >1 percentage point; no unexpected 5xx,PASS,All 300 measured requests across both systems succeeded

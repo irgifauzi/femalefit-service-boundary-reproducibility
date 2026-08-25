@@ -1,0 +1,13 @@
+# Do not upload credentials, application configuration, build products, or local editor files.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+bin/
+obj/
+node_modules/
+.DS_Store
+Thumbs.db
+~$*
